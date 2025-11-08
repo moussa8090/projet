@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container p-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="fw-bold mb-3">Ajouter un livre</h4>
+                    <form method="post" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label class="form-label">Titre</label>
+                            <input name="titre" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Auteur</label>
+                            <input name="auteur" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">ISBN</label>
+                            <input name="isbn" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Année de publication</label>
+                            <input name="annee" class="form-control" type="number">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Catégorie</label>
+                            <input name="categorie" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Couverture (image)</label>
+                            <input name="cover" type="file" accept="image/*" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Résumé</label>
+                            <textarea name="resume" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Contenu</label>
+                            <textarea name="contenu" class="form-control" rows="6"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Bibliographie</label>
+                            <textarea name="bibliographie" class="form-control" rows="3"></textarea>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary">Ajouter</button>
+                            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline-secondary">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
